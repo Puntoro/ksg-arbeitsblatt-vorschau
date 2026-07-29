@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Ad-Landingpage für Kampagne K1 (Start 9.8.). Style: SEO-GEO/Tool-Seiten-10/master-tool-seite-neutral.html
+     Umbau 29.07. (Renés Ansage): Hero zweispaltig mit Mühlen-Bild rechts und Schritt-Leiste
+     (Konto anlegen, Thema eingeben, Drucken); Reihenfolge neu: Themen-Beispiele zuerst,
+     "Nicht nur Arbeitsblätter" und Preis-Pakete vor die FAQs. Kopf-Varianten: header-optionen.html.
+     MARCO: siehe Platzhalter-Kommentare in den Abschnitten "demo" und "preise". -->
+
+<title>Arbeitsblätter erstellen mit KI: fertig in 60 Sekunden</title>
+<meta name="description" content="Arbeitsblätter, Rätsel, Hörübungen und Tests mit KI erstellen. Didaktisch sauber, zu jedem Thema. Über 65.000 Lehrkräfte. 14 Tage kostenlos testen.">
+<link rel="canonical" href="https://kischulgenie.com/arbeitsblatt">
+<meta name="robots" content="noindex, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arbeitsblätter erstellen mit KI: fertig in 60 Sekunden">
+<meta property="og:description" content="Arbeitsblätter, Rätsel, Hörübungen und Tests mit KI erstellen. 14 Tage kostenlos testen, jederzeit kündbar.">
+<meta property="og:url" content="https://kischulgenie.com/arbeitsblatt">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Kann ich Arbeitsblätter kostenlos erstellen?","acceptedAnswer":{"@type":"Answer","text":"In den 14 Tagen erstellst du so viel Material, wie du willst."}},
+    {"@type":"Question","name":"Sind die Inhalte didaktisch korrekt?","acceptedAnswer":{"@type":"Answer","text":"Die Aufgaben richten sich nach Fach, Klassenstufe und Bundesland. Du prüfst sie gegen wie jedes fremde Material und bleibst die Fachperson."}},
+    {"@type":"Question","name":"Warum nicht einfach ChatGPT nehmen?","acceptedAnswer":{"@type":"Answer","text":"ChatGPT ist nicht für den Unterricht gebaut: Bei Zahlen und Rechenaufgaben passieren schnell Fehler, Didaktik und Layout musst du selbst bauen. KI Schulgenie hat beides eingebaut: didaktisch und methodisch aufbereitete Werkzeuge mit Lösungen, passend zu Fach, Klassenstufe und Bundesland."}},
+    {"@type":"Question","name":"Was passiert mit meinen Dateien?","acceptedAnswer":{"@type":"Answer","text":"Sie bleiben privat und werden nicht für KI-Training verwendet. Die Server stehen DSGVO-konform in der EU."}},
+    {"@type":"Question","name":"Wie kündige ich?","acceptedAnswer":{"@type":"Answer","text":"Mit zwei Klicks im Konto, ohne Anruf und ohne Begründung. Kündigst du in den 14 Tagen, zahlst du nichts."}}
+  ]
+}
+</script>
+
+<style>
+  /* Design-Tokens = live von kischulgenie.com ausgelesen (17.07.2026) */
+  :root{
+    --navy:#0B1F3F; --navy-hover:#16305A; --tuerkis:#0EA5C8; --tuerkis-dunkel:#0C7A96;
+    --gruen:#1B7A4A; --gruen-hell:#EBF8F4;
+    --grau:#F7F9FB; --linie:#E5E9F0; --text:#1A1A1A; --text-leise:#5A6472; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,-apple-system,"system-ui","Segoe UI",sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:1rem}
+  h1,h2,h3{color:var(--navy);line-height:1.2;font-weight:800;text-wrap:balance}
+  h1{font-size:clamp(1.9rem,4.5vw,2.75rem);letter-spacing:-.02em}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.6rem}
+  h3{font-size:1.05rem;font-weight:700}
+  p{max-width:58ch}
+  .mitte{margin-left:auto;margin-right:auto;text-align:center}
+  .mitte p{margin-left:auto;margin-right:auto}
+  a{color:var(--tuerkis-dunkel)}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1.25rem}
+  section{padding:3.5rem 0}
+
+  header.site{border-bottom:1px solid var(--linie);padding:.75rem 0;background:rgba(255,255,255,.95)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .logo img{width:140px;height:auto}
+  .anmelden{color:var(--navy);text-decoration:none;font-weight:600;font-size:.9rem}
+  .anmelden:hover{color:var(--tuerkis-dunkel)}
+
+  .cta{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;
+       padding:1rem 2.25rem;border-radius:50px;font-size:1.05rem;border:none;cursor:pointer;
+       transition:background .2s,transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+  .cta:hover{background:var(--navy-hover);transform:translateY(-2px);box-shadow:0 6px 18px rgba(11,31,63,.25)}
+  .cta-block{margin-top:1.6rem}
+  .cta-block p.klein{font-size:.85rem;color:var(--text-leise);margin-top:.7rem;max-width:none}
+
+  .hero{padding:2.75rem 0 3rem;text-align:center}
+  .hero .kopf{max-width:820px;margin:0 auto}
+  .badge{display:inline-block;background:var(--grau);border:1px solid var(--linie);color:var(--navy);
+         font-size:.85rem;font-weight:600;padding:.35rem .9rem;border-radius:50px;margin-bottom:1.1rem}
+  .hero p.sub{margin:1rem auto 0;font-size:1.15rem;max-width:52ch;color:var(--text-leise)}
+  .hero .cta-block p.klein{margin-left:auto;margin-right:auto}
+  .vertrauen{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;
+             margin-top:1.4rem;font-size:.9rem;color:var(--text-leise)}
+  .vertrauen li::before{content:"✓";color:var(--tuerkis);font-weight:700;margin-right:.45rem}
+  .vertrauen .flaggen{display:inline-flex;gap:.3rem;margin-left:.35rem;vertical-align:-1px}
+  .vertrauen .flaggen svg{display:block;border-radius:2px;box-shadow:0 0 0 1px var(--linie)}
+  .foto{border-radius:var(--radius);border:1px solid var(--linie);box-shadow:0 10px 30px rgba(11,31,63,.10)}
+  video.foto{display:block;width:100%;height:auto;background:var(--grau)}
+  .hero .foto{margin:2.4rem auto 0;max-width:880px;width:100%}
+
+  /* Kopf zweispaltig: Text links, Bild rechts; Schritt-Leiste als volle Reihe darunter */
+  .hero.geteilt{text-align:left;position:relative;overflow:hidden}
+
+  /* Wow-Moment beim Laden: Blätter fliegen aus dem Mühlen-Bild weiter nach rechts,
+     einmalig ~3 Sekunden, danach Ruhe. Bei reduzierter Bewegung komplett aus. */
+  .flugblaetter{position:absolute;inset:0;pointer-events:none;z-index:2}
+  .flugblaetter span{position:absolute;width:36px;height:46px;border-radius:3px;
+    background-color:#fff;border:6px solid #fff;
+    background-image:repeating-linear-gradient(180deg,#CBD5E1 0 1px,transparent 1px 8px);
+    box-shadow:0 6px 16px rgba(11,31,63,.18);opacity:0;
+    animation:segeln 2.8s cubic-bezier(.3,.6,.4,1) both}
+  .flugblaetter span:nth-child(1){left:66%;top:24%;animation-delay:.4s}
+  .flugblaetter span:nth-child(2){left:72%;top:40%;animation-delay:.8s;
+    background-color:#E8F7FB;border-color:#E8F7FB;
+    background-image:repeating-linear-gradient(180deg,#8FCFDF 0 1px,transparent 1px 8px)}
+  .flugblaetter span:nth-child(3){left:80%;top:16%;animation-delay:1.15s;width:30px;height:38px}
+  .flugblaetter span:nth-child(4){left:69%;top:52%;animation-delay:1.5s;width:32px;height:40px}
+  @keyframes segeln{
+    0%{opacity:0;transform:translate(0,0) rotate(-12deg)}
+    12%{opacity:1}
+    80%{opacity:1}
+    100%{opacity:0;transform:translate(48vw,-130px) rotate(18deg)}
+  }
+  /* mobile Variante: Blätter fallen einmalig ab der Bild-Unterkante nach unten */
+  @keyframes segeln-runter{
+    0%{opacity:0;transform:translate(0,0) rotate(-10deg)}
+    15%{opacity:1}
+    80%{opacity:1}
+    100%{opacity:0;transform:translate(-28px,38vh) rotate(14deg)}
+  }
+  /* Kopf blendet gestaffelt ein */
+  @keyframes aufblenden{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hero.geteilt .kopf>*{animation:aufblenden .55s cubic-bezier(.16,1,.3,1) both}
+  .hero.geteilt .kopf>*:nth-child(2){animation-delay:.08s}
+  .hero.geteilt .kopf>*:nth-child(3){animation-delay:.16s}
+  .hero.geteilt .kopf>*:nth-child(4){animation-delay:.24s}
+  .hero.geteilt .wrap.oben .foto{animation:aufblenden .7s cubic-bezier(.16,1,.3,1) .15s both}
+  .hero.geteilt .unten .schritte,.hero.geteilt .unten .vertrauen{animation:aufblenden .6s ease .45s both}
+  @media (prefers-reduced-motion: reduce){
+    .hero.geteilt .flugblaetter{display:none}
+    .hero.geteilt .kopf>*,.hero.geteilt .wrap.oben .foto,
+    .hero.geteilt .unten .schritte,.hero.geteilt .unten .vertrauen{animation:none}
+  }
+  .hero.geteilt .wrap.oben{display:grid;grid-template-columns:1.05fr .95fr;gap:2.75rem;align-items:center;position:relative}
+  .hero.geteilt .kopf{max-width:none;margin:0}
+  .hero.geteilt p.sub{margin-left:0}
+  .hero.geteilt .foto{margin:0}
+  .hero.geteilt .unten{margin-top:2.4rem}
+  .hero.geteilt .unten .schritte{justify-content:center;margin-top:0}
+  .hero.geteilt .unten .vertrauen{justify-content:center}
+  /* langer Button-Text soll in der linken Spalte einzeilig bleiben */
+  .hero.geteilt .cta{font-size:.98rem;padding:.95rem 1.6rem}
+  .badge b{color:var(--tuerkis-dunkel)}
+
+  /* Schritt-Leiste: nimmt die Anmeldung vorweg */
+  .schritte{display:flex;flex-wrap:wrap;align-items:stretch;gap:.55rem;margin-top:1.5rem}
+  .schritte .s{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--linie);
+               border-radius:50px;padding:.45rem .85rem;font-size:.82rem;color:var(--text-leise);text-align:left}
+  .schritte .s b{color:var(--navy);font-weight:700}
+  .schritte .s i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex:none;
+                 width:1.35rem;height:1.35rem;border-radius:50%;background:var(--tuerkis);color:#fff;
+                 font-size:.72rem;font-weight:700}
+  .schritte .pf{display:flex;align-items:center;color:var(--tuerkis);font-weight:700}
+
+  /* Die Arbeitsblatt-Attrappe (Variante "Ergebnis als Beweis") liegt in header-optionen.html,
+     falls sie später doch in den Kopf soll. */
+
+  .abschnitt-grau{background:var(--grau)}
+
+  /* Faehigkeiten-Raster */
+  .koennen{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+  .koennen div{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);
+               padding:1.1rem 1.2rem;font-weight:600;color:var(--navy);font-size:.97rem;line-height:1.35}
+  .koennen div span{display:block;font-weight:400;color:var(--text-leise);font-size:.87rem;margin-top:.35rem}
+  .koennen .mehr{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .koennen .mehr span{color:rgba(255,255,255,.8)}
+
+  /* Themen-Karten mit Bild */
+  .themen{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+  .thema{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden}
+  .thema img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .thema .inhalt{padding:1.2rem 1.3rem 1.4rem}
+  .pfeil{display:flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;color:var(--tuerkis-dunkel);
+         margin-bottom:.5rem;flex-wrap:wrap}
+  .pfeil i{font-style:normal;color:var(--tuerkis)}
+  .thema p{font-size:.95rem;color:var(--text-leise)}
+
+  /* Ablauf mit Pfeilen */
+  .ablauf{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:1rem;margin-top:2rem}
+  .ablauf .stufe{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;text-align:center}
+  .ablauf .stufe b{display:block;color:var(--navy);margin-bottom:.3rem}
+  .ablauf .stufe span{font-size:.92rem;color:var(--text-leise)}
+  .ablauf .pf{color:var(--tuerkis);font-size:1.6rem;font-weight:700;text-align:center}
+
+  details{border:1px solid var(--linie);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:.6rem;background:#fff}
+  details summary{font-weight:700;color:var(--navy);cursor:pointer}
+  details p{margin-top:.6rem;color:var(--text-leise)}
+
+  /* Preis-Pakete (Werte live aus Stripe, s. MARCO-Kommentar im Abschnitt "preise") */
+  .preise{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.4rem;align-items:stretch}
+  .paket{background:#fff;border:1px solid var(--linie);border-radius:var(--radius);
+         padding:1.8rem 1.6rem;display:flex;flex-direction:column;position:relative}
+  .paket.beliebt{border:2px solid var(--tuerkis);box-shadow:0 14px 40px rgba(14,165,200,.16)}
+  .paket .tag{position:absolute;top:-.8rem;left:50%;transform:translateX(-50%);background:var(--tuerkis);
+              color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .8rem;border-radius:50px}
+  .paket h3{font-size:1.2rem}
+  .paket .wozu{font-size:.9rem;color:var(--text-leise);margin-top:.2rem}
+  .paket .preis{margin:1rem 0 .2rem;color:var(--navy)}
+  .paket .preis b{font-size:2rem;font-weight:800}
+  .paket .preis span{font-size:.9rem;color:var(--text-leise);font-weight:400}
+  .paket ul{list-style:none;margin:1rem 0 1.4rem;font-size:.9rem;color:var(--text-leise)}
+  .paket li{padding-left:1.3rem;position:relative;margin-bottom:.5rem}
+  .paket li::before{content:"✓";position:absolute;left:0;color:var(--tuerkis);font-weight:700}
+  .paket-cta{margin-top:auto;text-align:center}
+  .paket .cta{display:block;text-align:center;padding:.85rem 1rem;font-size:.95rem}
+  .paket-cta p.klein{font-size:.78rem;color:var(--text-leise);margin-top:.6rem;max-width:none}
+  .paket.beliebt .cta{background:var(--tuerkis)}
+  .paket.beliebt .cta:hover{background:var(--tuerkis-dunkel)}
+
+  .dsgvo{display:flex;gap:1rem;align-items:flex-start;background:var(--gruen-hell);border:1px solid var(--gruen);
+         border-radius:var(--radius);padding:1.3rem 1.5rem;margin-top:2rem}
+  .dsgvo .schild{color:var(--gruen);font-size:1.6rem;line-height:1}
+  .dsgvo strong{color:var(--gruen)}
+
+  .schluss{text-align:center;background:var(--navy);color:#fff;border-radius:var(--radius);padding:3.5rem 2rem;margin:0 1.25rem}
+  .schluss h2{color:#fff}
+  .schluss p{margin:.8rem auto 0;max-width:46ch;color:rgba(255,255,255,.88)}
+  .schluss .cta{background:#fff;color:var(--navy)}
+  .schluss .cta:hover{background:var(--grau);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .schluss .cta-block p.klein{color:rgba(255,255,255,.75)}
+
+  footer.site{padding:2.5rem 0 6rem;font-size:.85rem;color:var(--text-leise);text-align:center}
+  footer.site a{color:var(--text-leise)}
+
+  .leiste{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linie);
+          padding:.6rem 1rem;display:none;z-index:20;transform:translateY(110%);transition:transform .25s ease}
+  .leiste.an{transform:translateY(0)}
+  .leiste .cta{display:block;text-align:center;padding:.9rem}
+
+  .zeig{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+  .zeig.da{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.zeig{opacity:1;transform:none;transition:none}
+    .cta{transition:none}.leiste{transition:none}}
+
+  @media (max-width:900px){
+    .koennen{grid-template-columns:repeat(2,1fr)}
+    .hero.geteilt{text-align:center}
+    /* mobil fallen die Blätter einmalig ab der Unterkante des Bildes nach unten */
+    .flugblaetter span{animation:segeln-runter 3s ease-in both}
+    .flugblaetter span:nth-child(1){left:14%;top:auto;bottom:-2rem;animation-delay:.5s}
+    .flugblaetter span:nth-child(2){left:40%;top:auto;bottom:-2rem;animation-delay:.9s}
+    .flugblaetter span:nth-child(3){left:64%;top:auto;bottom:-2rem;animation-delay:1.25s}
+    .flugblaetter span:nth-child(4){left:82%;top:auto;bottom:-2rem;animation-delay:1.6s}
+    .hero.geteilt .wrap.oben{grid-template-columns:1fr;gap:2rem}
+    .hero.geteilt p.sub,.hero.geteilt .cta-block p.klein{margin-left:auto;margin-right:auto}
+    .schritte{justify-content:center}
+    .preise{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}
+  }
+  @media (max-width:820px){
+    .themen{grid-template-columns:1fr}
+    .ablauf{grid-template-columns:1fr}
+    .ablauf .pf{transform:rotate(90deg)}
+    section{padding:2.5rem 0}
+    .schluss{margin:0}
+    .cta{display:block;text-align:center}
+    .leiste{display:block}
+  }
+  @media (max-width:640px){
+    .schritte{flex-direction:column;align-items:stretch}
+    .schritte .pf{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="https://kischulgenie.com/">
+      <img src="logo-de.png" alt="KI Schulgenie" width="140" height="36">
+    </a>
+    <a class="anmelden" href="https://kischulgenie.com/auth/sign-in">Anmelden</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. Hero: zweispaltig, Schritt-Leiste nimmt die Anmeldung vorweg.
+     Zwei alternative Kopf-Varianten: header-optionen.html -->
+<section class="hero geteilt">
+  <div class="wrap oben">
+    <div class="kopf">
+      <span class="badge"><b>KI Schulgenie</b> · der Werkzeugkasten von über 65.000 Lehrkräften</span>
+      <h1>Arbeitsblätter erstellen: früher Handarbeit, heute 60 Sekunden</h1>
+      <p class="sub">Früher: der halbe Sonntag in Word. Heute reicht ein Thema und deine Wünsche: KI Schulgenie baut dir das fertige Arbeitsblatt samt Lösungen.</p>
+      <div class="cta-block">
+        <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">14 Tage kostenlos: so viele Arbeitsblätter, wie du willst</a>
+      </div>
+    </div>
+    <!-- Stummes Video (ohne Tonspur in der Datei), läuft EINMAL und bleibt dann stehen.
+         Wer kein Video abspielen kann oder "reduzierte Bewegung" eingestellt hat,
+         sieht das Standbild darunter. -->
+    <video class="foto" autoplay muted playsinline preload="metadata"
+           poster="beispiele/muehle-werkstatt.jpg" width="1176" height="784"
+           aria-label="Eine alte Papiermühle als Bleistift-Zeichnung: das Wasserrad dreht sich, Arbeitsblätter fliegen durch die Werkstatt">
+      <source src="beispiele/muehle-werkstatt.webm" type="video/webm">
+      <source src="beispiele/muehle-werkstatt.mp4" type="video/mp4">
+      <img src="beispiele/muehle-werkstatt.jpg" alt="Bleistift-Zeichnung: eine alte Papiermühle, in der Arbeitsblätter entstehen und durch die Luft fliegen" width="1400" height="933">
+    </video>
+    <div class="flugblaetter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="wrap unten">
+    <div class="schritte">
+      <div class="s"><i>1</i><span><b>Konto anlegen</b></span></div>
+      <div class="pf" aria-hidden="true">→</div>
+      <div class="s"><i>2</i><span><b>Thema eingeben</b>, Fach und Klasse</span></div>
+      <div class="pf" aria-hidden="true">→</div>
+      <div class="s"><i>3</i><span><b>Drucken</b>, samt Lösungen</span></div>
+    </div>
+    <ul class="vertrauen">
+      <li>Lehrplankonform <span class="flaggen" aria-label="Deutschland, Schweiz und Österreich"><svg width="18" height="12" viewBox="0 0 3 2"><rect width="3" height="2" fill="#000"/><rect y="0.667" width="3" height="1.333" fill="#DD0000"/><rect y="1.333" width="3" height="0.667" fill="#FFCE00"/></svg><svg width="12" height="12" viewBox="0 0 32 32"><rect width="32" height="32" fill="#DA291C"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg><svg width="18" height="12" viewBox="0 0 3 2"><rect width="3" height="2" fill="#ED2939"/><rect y="0.667" width="3" height="0.667" fill="#fff"/></svg></span></li>
+      <li>Didaktisch aufbereitet</li>
+      <li>Server in der EU</li>
+      <li>Deine Materialien bleiben privat</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Themen, die die Klasse packen -->
+<section class="abschnitt-grau">
+  <div class="wrap">
+    <div class="mitte" style="max-width:660px">
+      <h2 class="zeig">Zu jedem Thema, auch zu denen deiner Klasse</h2>
+      <p class="zeig">Didaktisch korrekt heißt nicht langweilig. Du holst deine Schüler bei dem ab, was sie sowieso im Kopf haben.</p>
+    </div>
+    <div class="themen">
+      <div class="thema zeig">
+        <img src="beispiele/m-video.jpg" alt="Ein Handy mit pausierter Doku liegt neben einem frisch gedruckten Quiz" width="720" height="538" loading="lazy">
+        <div class="inhalt">
+          <div class="pfeil">YouTube-Video <i>→</i> Quiz</div>
+          <p>Die Doku, die du sowieso zeigen wolltest, liefert die Verständnisfragen gleich mit. Samt Lösungen.</p>
+        </div>
+      </div>
+      <div class="thema zeig">
+        <img src="beispiele/m-fussball.jpg" alt="Ein Fußball liegt neben einem gedruckten Kreuzworträtsel" width="720" height="538" loading="lazy">
+        <div class="inhalt">
+          <div class="pfeil">Lieblingsverein <i>→</i> Kreuzworträtsel</div>
+          <p>Elf Fragen rund um den Verein der Klasse. Plötzlich rätseln auch die mit, die sonst abschalten.</p>
+        </div>
+      </div>
+      <div class="thema zeig">
+        <img src="beispiele/m-kino.jpg" alt="Eine Schale Popcorn liegt neben einem Leseverständnis-Material" width="720" height="538" loading="lazy">
+        <div class="inhalt">
+          <div class="pfeil">Kino-Held <i>→</i> Lesetext</div>
+          <p>Leseverständnis Klasse 5 mit dem Star aus dem aktuellen Film. Gleiche Kompetenz, doppelte Aufmerksamkeit.</p>
+        </div>
+      </div>
+    </div>
+    <div class="mitte cta-block zeig">
+      <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+      <p class="klein">Ohne Verpflichtung und jederzeit kündbar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Ablauf mit Pfeilen -->
+<section>
+  <div class="wrap">
+    <div class="mitte" style="max-width:640px">
+      <h2 class="zeig">So läuft es</h2>
+      <p class="zeig">Kein Programm installieren, keine Einarbeitung, kein Handbuch.</p>
+    </div>
+    <div class="ablauf">
+      <div class="stufe zeig"><b>Sagen, was du brauchst</b><span>Fach, Klassenstufe, Thema. Oder dein eigenes PDF hochladen.</span></div>
+      <div class="pf zeig" aria-hidden="true">→</div>
+      <div class="stufe zeig"><b>Aufgabenart wählen</b><span>Lückentext, Rechenaufgaben, offene Fragen. Dazu der Umfang.</span></div>
+      <div class="pf zeig" aria-hidden="true">→</div>
+      <div class="stufe zeig"><b>Ansehen und drucken</b><span>Fertiges Material samt Lösungen, direkt aus dem Browser.</span></div>
+    </div>
+    <p class="mitte zeig" style="margin-top:1.6rem;font-size:.95rem;color:var(--text-leise)">Klassenstufe, Bundesland und Schwierigkeit bestimmst du. Du prüfst gegen wie bei jedem Material und bleibst die Fachperson.</p>
+  </div>
+</section>
+
+<!-- Der "Ehrlich unter uns"-Block und die Verschönerer-Upload-Demo sind am 29.07. raus
+     (Renés Entscheid): Diese Seite bleibt zu 100 % auf Erstellen. Der Verschönerer bekommt
+     eine eigene Landingpage mit Live-Demo. -->
+
+<!-- 4. Nicht nur Arbeitsblätter -->
+<section class="abschnitt-grau">
+  <div class="wrap">
+    <div class="mitte" style="max-width:640px">
+      <h2 class="zeig">Nicht nur Arbeitsblätter</h2>
+      <p class="zeig">Über 120 Werkzeuge für alles, was du im Unterricht auf Papier oder Bildschirm brauchst.</p>
+    </div>
+    <div class="koennen">
+      <div class="zeig">Arbeitsblätter<span>mit Lösungen, in drei Niveaus</span></div>
+      <div class="zeig">Lückentexte<span>aus Thema, Text oder PDF</span></div>
+      <div class="zeig">Wortsuchrätsel<span>mit deinen Fachbegriffen</span></div>
+      <div class="zeig">Kreuzworträtsel<span>für Einstieg und Vertretung</span></div>
+      <div class="zeig">Hörübungen<span>gesprochene Texte mit Fragen</span></div>
+      <div class="zeig">Tests und Klassenarbeiten<span>mit Punkten und Erwartungshorizont</span></div>
+      <div class="zeig">Gruppenarbeiten<span>Stationen aus einzelnen Blöcken</span></div>
+      <div class="zeig mehr">Und über 110 mehr<span>Unterrichtsideen, Elternbriefe, Bilder, Präsentationen, Tafelbilder</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Die drei Pakete: sichtbar, aber OHNE Preise (Renés Ansage 29.07.) -->
+<section id="preise">
+  <div class="wrap">
+    <div class="mitte" style="max-width:660px">
+      <h2 class="zeig">Drei Pakete, ein Zugang</h2>
+      <p class="zeig">Du startest immer mit 14 Tagen kostenlos und entscheidest danach, welches Paket zu dir passt.</p>
+    </div>
+    <!-- ============================================================
+         MARCO: Die Preise sind hier bewusst AUSGEBLENDET (Renés Ansage
+         29.07.). Sie stehen als <p class="preis" hidden> in jedem Paket
+         drin und werden später sichtbar gemacht: hidden entfernen und
+         Preis + Währung live aus Stripe ziehen (EUR/CHF je nach Markt).
+         Die Zahlen sind Platzhalter, Stand 29.07.2026 von kischulgenie.com.
+         ============================================================ -->
+    <div class="preise">
+      <div class="paket zeig">
+        <h3>Standard</h3>
+        <p class="wozu">Der ideale Einstieg in den Unterricht mit KI</p>
+        <p class="preis" hidden><b>1,29 €</b> <span>pro Woche</span></p>
+        <ul>
+          <li>Zugang zu über 100 einfachen KI-Tools für Lehrer</li>
+          <li>Arbeitsblätter, Rätsel und Tests ohne Begrenzung</li>
+          <li>Maximale Genauigkeit durch dreifache KI-Prüfung</li>
+          <li>Lieblingstools als Favoriten speichern</li>
+        </ul>
+        <div class="paket-cta">
+          <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+          <p class="klein">Ohne Verpflichtung und jederzeit kündbar.</p>
+        </div>
+      </div>
+      <div class="paket beliebt zeig">
+        <span class="tag">Beliebt</span>
+        <h3>Pro</h3>
+        <p class="wozu">Die perfekte Wahl für moderne Lehrkräfte</p>
+        <p class="preis" hidden><b>2,79 €</b> <span>pro Woche</span></p>
+        <ul>
+          <li>Alle Funktionen des Standard-Pakets</li>
+          <li>Schnelleres und leistungsfähigeres KI-Modell</li>
+          <li>Ergebnisse als PDF oder Word speichern und anpassen</li>
+          <li>Eigene PDFs, Bilder und Videos hochladen, die KI macht Material daraus</li>
+          <li>Direkter und persönlicher VIP-Support</li>
+        </ul>
+        <div class="paket-cta">
+          <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+          <p class="klein">Ohne Verpflichtung und jederzeit kündbar.</p>
+        </div>
+      </div>
+      <div class="paket zeig">
+        <h3>Ultimate</h3>
+        <p class="wozu">Das Rundum-sorglos-Paket</p>
+        <p class="preis" hidden><b>3,79 €</b> <span>pro Woche</span></p>
+        <ul>
+          <li>Alle Funktionen von Standard und Pro</li>
+          <li>Arbeitsblätter, die inhaltlich und optisch passen</li>
+          <li>Diagramme, Grafiken und Visualisierungen auf Knopfdruck</li>
+          <li>Unbegrenzte Bilderstellung, von Ausmalbildern bis Comics</li>
+          <li>KI Material Baukasten: fertige Materialpakete auf Knopfdruck</li>
+        </ul>
+        <div class="paket-cta">
+          <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+          <p class="klein">Ohne Verpflichtung und jederzeit kündbar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Fragen -->
+<section>
+  <div class="wrap">
+    <h2 class="zeig">Fragen, die uns Lehrkräfte dazu stellen</h2>
+    <details class="zeig"><summary>Kann ich Arbeitsblätter kostenlos erstellen?</summary><p>In den 14 Tagen erstellst du so viel Material, wie du willst.</p></details>
+    <details class="zeig"><summary>Sind die Inhalte wirklich didaktisch korrekt?</summary><p>Die Aufgaben richten sich nach Fach, Klassenstufe und Bundesland, Lösungen liegen immer bei. Du prüfst gegen wie bei jedem fremden Material.</p></details>
+    <details class="zeig"><summary>Warum nicht einfach ChatGPT nehmen?</summary><p>ChatGPT kann vieles, aber es ist nicht für den Unterricht gebaut. Bei Zahlen und Rechenaufgaben passieren schnell Fehler, und du fängst bei jedem Blatt von vorn an: Prompt schreiben, nachbessern, Layout basteln. Hier ist das alles schon eingebaut: didaktisch und methodisch aufbereitet, passend zu Fach, Klassenstufe und Bundesland, mit Lösungen und druckfertigem Layout.</p></details>
+    <details class="zeig"><summary>Muss ich ein Programm installieren?</summary><p>Nein. Alles läuft im Browser, in der Schule genauso wie zu Hause.</p></details>
+    <details class="zeig"><summary>Was passiert mit meinen Dateien?</summary><p>Sie bleiben privat und werden nicht für das Training von KI verwendet. Server in der EU, Löschung jederzeit möglich.</p></details>
+    <details class="zeig"><summary>Wie kündige ich?</summary><p>Mit zwei Klicks im Konto, ohne Anruf und ohne Begründung. Kündigst du in den 14 Tagen, zahlst du nichts.</p></details>
+
+    <div class="dsgvo zeig">
+      <span class="schild" aria-hidden="true">✓</span>
+      <p><strong>Datenschutz zuerst:</strong> Deine Eingaben und Materialien bleiben privat, werden nie geteilt und nicht für KI-Training verwendet. Alle Server stehen DSGVO-konform in der EU.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Schluss -->
+<section>
+  <div class="schluss zeig">
+    <h2>Dein nächstes Material ist in einer Minute fertig</h2>
+    <p>Auf Knopfdruck in mehrere Schwierigkeitsstufen differenziert. So holst du jedes Kind genau dort ab, wo es gerade steht.</p>
+    <div class="cta-block">
+      <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+      <p class="klein">Ohne Verpflichtung und jederzeit kündbar.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 KI Schulgenie · <a href="https://kischulgenie.com/imprint">Impressum</a> · <a href="https://kischulgenie.com/datenschutz">Datenschutz</a></p>
+  </div>
+</footer>
+
+<div class="leiste" id="leiste">
+  <a class="cta" href="https://kischulgenie.com/auth/sign-up?el=LPARBEITSBLAETTERERSTELLEN">Jetzt 14 Tage kostenlos testen</a>
+</div>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.zeig').forEach(el => io.observe(el));
+
+  const leiste = document.getElementById('leiste');
+  new IntersectionObserver(([e]) => leiste.classList.toggle('an', !e.isIntersecting), {threshold:0})
+    .observe(document.querySelector('.hero'));
+
+  // Bei "reduzierte Bewegung" das Schleifen-Video anhalten, Standbild bleibt stehen
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video.foto').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+
+  const p = new URLSearchParams(location.search);
+  const ids = ['gclid','msclkid'].filter(k => p.get(k));
+  if (ids.length) {
+    document.querySelectorAll('a[href*="sign-up"]').forEach(a => {
+      const u = new URL(a.href);
+      ids.forEach(k => u.searchParams.set(k, p.get(k)));
+      a.href = u.toString();
+    });
+  }
+</script>
+</body>
+</html>
